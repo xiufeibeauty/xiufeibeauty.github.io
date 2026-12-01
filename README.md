@@ -1,10 +1,10 @@
-# XIUFEI BEAUTY & SPA V3.0｜提案版
-將 ZIP 解壓縮，全部檔案與 assets 資料夾覆蓋到 GitHub Repository 根目錄（main / root）。保留 V2 既有頁面，新增 brands.html、prices.html。
+# XIUFEI BEAUTY & SPA V4.0｜提案版
 
-- 地址修正：雲林縣虎尾鎮林森路二段469號。Google 商家名稱：秀妃spa美學美容美體；Google 地圖 https://maps.app.goo.gl/Jij4RHHVcUjKzuSo7；電話 05-6326536。座標由使用者提供的地圖連結跳轉結果取得：23.6989343,120.4247587。舊林森路一段地址不再使用。
-- 英文文字標誌為新提案，XF favicon 為原創 SVG，不採用 SOTHYS 商標為店家 logo。
-- 服務資料：使用者提供的 Google 商家照片（門面、2026年8月與10月文宣、2025年6月文宣）、TEN Science 2025 年價目表、未標日期的身體價目表及其他店家圖。價目為歷史文宣，非現行報價。品牌使用不等於代理資格；品牌及產品真實圖片須業主授權提供。
-- 所有目前使用的攝影素材是 AI 示意，不使用生成的接待大廳或偽造商品瓶身。保留 V2 小插畫。
-- 無後端：預約訊息僅整理複製，需透過電話或 Facebook 完成預約。未核實 LINE、不發明營業時間、服務資格或療效。
-- 提案版保留 noindex, follow。業主確認後將所有內容頁 noindex, follow 改為 index, follow（404 不改）；提交 sitemap.xml。網站地址、價格、服務、品牌與素材授權確認後再正式宣傳。
-- 既有網域 https://xiufeibeauty.github.io/ 已確認可讀取 V2，V3 為本地交付，尚未部署。
+沿用 V3 品牌版型及地址，新增胸頸肌膚保養洽詢專頁、5 篇美容知識文章與相關圖片。全部 HTML、assets、sitemap.xml、robots.txt 與 .nojekyll 一併上傳至 GitHub Pages 的發布分支根目錄。
+
+## 正式上線前
+- 業主確認名稱、地址、地圖、電話、營業時間、課程、實際手法及價格；胸頸保養尚未取得業主確認，僅作洽詢內容。
+- 實景、產品實物照、證書及顧客心得，須確認來源、授權及真實性。AI 圖不作實景或效果證明。
+- 全站保留 noindex, follow；取得業主同意與確認內容之後，將每個正式內容 HTML 的 meta robots 改成 index, follow（404 保留 noindex），再於 Search Console 驗證網址及提交 sitemap.xml。
+- 本站不收集或傳送預約表單；顧客自行複製訊息到 Facebook，預約以回覆為準。
+- 網站為一般美容資訊，不是醫療服務。廣告之文字與圖片須整體判斷，免責聲明不能取代合規。
