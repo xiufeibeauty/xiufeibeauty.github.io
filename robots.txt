@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 Sitemap: https://xiufeibeauty.github.io/sitemap.xml
+Sitemap: https://xiufeibeauty.github.io/image-sitemap.xml
