@@ -32,3 +32,11 @@
 - 繁中根目錄為 canonical，/zh/ 保留可用但不重複提交；英日韓各自 canonical。外語仍是 V6 的摘要版，未經母語人士核對。
 - Google Search Console：新增網址前置字元資源 https://xiufeibeauty.github.io/，依 Google 提供的 HTML 驗證檔上傳至根目錄；成功後提交 sitemap.xml 和 image-sitemap.xml，使用網址檢查要求首頁與重點內頁建立索引。不可保證索引或 sitelinks、圖片預覽。證照與個人肖像不主動列入圖片 Sitemap，但公開圖片仍可能被抓取；不等於隱私防護。
 - 其他內容、醫療宣稱控管、服務及價格不變。請保留原有 Search Console 驗證檔（如有）。網站未經業主同意前不應正式發布。
+
+
+## V7.3.1 (2026-12-02)
+- Restore inner-page banner layout; compact text marquee in original X position, mobile single row.
+- Replace third homepage slide with existing body SPA illustration; no teacher portrait, no unconfirmed senior service claims.
+- Rebuild site search dialog and bundled index (25 pages per directory, 125 entries; root and zh duplicate separately).
+- Offline Chromium: four languages plus root search, desktop and mobile 390/320, third slide switching. Local URL navigation blocked by environment; tests used inlined local assets. Production deployment and online navigation pending.
+- Preserve existing maps, original logo, and prior footer changes.
