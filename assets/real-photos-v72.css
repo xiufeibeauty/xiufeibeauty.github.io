@@ -1,0 +1,16 @@
+/* V7.2: authentic owner photographs; original V7 stylesheet remains unchanged. */
+.xf-real-portrait{margin:0 auto;width:100%;max-width:370px;overflow:hidden;border:1px solid #e3d1ba;border-radius:160px 160px 22px 22px;background:#fffaf4;box-shadow:0 15px 45px #58352e17}
+.xf-real-portrait img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:contain;background:#f3e8de}
+.xf-real-portrait figcaption,.xf-real-home-photo figcaption{padding:9px 10px;color:#6c534b;text-align:center;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.xf-real-home-intro{display:grid;grid-template-columns:minmax(115px,155px) minmax(0,1fr);gap:20px;align-items:center;margin:18px 0 24px}
+.xf-real-home-photo{margin:0;background:#fffaf4;border:1px solid #e3d1ba;border-radius:18px;overflow:hidden}
+.xf-real-home-photo img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:contain}
+.xf-real-home-intro p{margin-top:0}.xf-real-textlink{color:#773b4d;text-decoration:underline;text-underline-offset:4px;font-weight:600;overflow-wrap:anywhere}
+.xf-real-exchange{scroll-margin-top:110px}.xf-real-heading{max-width:760px;margin:0 auto 28px;text-align:center}.xf-real-lead{font-size:clamp(18px,2.3vw,24px);color:#773b4d;margin:8px 0}
+.xf-real-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch}
+.xf-real-exchange-card{margin:0;min-width:0;overflow:hidden;background:#fffaf4;border:1px solid #e3d1ba;border-radius:22px;box-shadow:0 8px 25px #58352e12}
+.xf-real-exchange-card img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:contain;background:#eee2d6}
+.xf-real-exchange-card figcaption{padding:14px 12px;text-align:center;font-weight:600;color:#773b4d;font-size:clamp(14px,1.5vw,17px);overflow-wrap:anywhere}
+.xf-real-note{margin:20px auto 0;max-width:780px;text-align:center;color:#6c534b;font-size:13px;line-height:1.65}
+@media(max-width:780px){.xf-real-portrait{max-width:300px}.xf-real-gallery{grid-template-columns:1fr;max-width:440px;margin:auto;gap:18px}.xf-real-exchange-card img{aspect-ratio:auto;max-height:560px;object-fit:contain}.xf-real-home-intro{grid-template-columns:minmax(90px,112px) minmax(0,1fr);gap:12px}.xf-real-home-photo figcaption{font-size:11px;padding:7px 5px}.xf-real-exchange{scroll-margin-top:80px}}
+@media(max-width:350px){.xf-real-home-intro{grid-template-columns:1fr}.xf-real-home-photo{max-width:150px}}
