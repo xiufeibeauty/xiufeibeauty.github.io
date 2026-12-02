@@ -40,3 +40,9 @@
 - Rebuild site search dialog and bundled index (25 pages per directory, 125 entries; root and zh duplicate separately).
 - Offline Chromium: four languages plus root search, desktop and mobile 390/320, third slide switching. Local URL navigation blocked by environment; tests used inlined local assets. Production deployment and online navigation pending.
 - Preserve existing maps, original logo, and prior footer changes.
+
+
+## V7.3.2
+- Compact marquee: continuous 16-second cycle; no hover pause; manual pause/resume. Reduced-motion preference starts paused and can be manually overridden.
+- New versioned CSS/JS references; no other layout or content changes.
+- Production deployment not performed.
