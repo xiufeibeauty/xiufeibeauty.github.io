@@ -46,3 +46,9 @@
 - Compact marquee: continuous 16-second cycle; no hover pause; manual pause/resume. Reduced-motion preference starts paused and can be manually overridden.
 - New versioned CSS/JS references; no other layout or content changes.
 - Production deployment not performed.
+
+
+## V7.3.3
+- Inner pages: marquee plays automatically even if reduced motion is configured, as explicitly requested. No separate visible play/pause button; the text region itself can be paused/resumed by click/tap or keyboard Enter/Space. Homepage motion preferences unchanged.
+- Original champagne-gold rose line ornament at the far right; decorative subicons on eight pages hidden to avoid overlap. Banner/title layout unchanged.
+- Production deployment not performed.
