@@ -1,3 +1,15 @@
+# XIUFEI V7.2.2｜雙據點 Google 地圖升級
+
+- 基線：V7.2.1 完整包 SHA256 998b818a0b472dd850df0720bb9eeb7766c6c40612647830abfe02023ba3a43f。
+- 首頁、聯絡預約、店內環境：根目錄及 zh/en/ja/ko 各加入兩張 Google iframe 互動地圖；聯絡頁地圖位於主標題下方。地圖使用完整商家名稱與地址的免金鑰搜尋嵌入（非 Google 分享產生的 pb iframe），延遲載入，提供原生導航備援。
+- 商家搜尋取得秀妃 Place ID ChIJKUBeMVW7bjQRO1p2hor_2Ow、宣如 Place ID ChIJ3yz1tDKxbjQRvBKd7KFW_dg；導航及商家檢視使用精確 Place ID。使用者提供的短網址 PtKnCUDJvqTEKxL7A、c2ksMgY4sLVjKfa28 及既有 Jij4RHHVcUjKzuSo7 無法在本環境解開，故不猜測 c2 的指向。保留原有秀妃 sameAs，改用已查得的 Place ID 連結導航。宣如地址六十甲路76號、電話0918-029-107 來自公開商家搜尋；經營關係來自使用者，尚未確認宣如服務與營業時段，不共用秀妃服務或價格。
+- 全站有頁尾的頁面增加雙據點資訊與站內地圖入口；Google 地圖及 Facebook 外連 target=_blank + rel=noopener noreferrer。首頁/聯絡/環境頁新增獨立 BeautySalon 節點，不複製秀妃電話、地址、評價及服務，不宣稱法人分店關係。聯絡頁 meta/OG 描述同步；原 sitemap、canonical、hreflang、影片、照片、Logo、服務、價格與原有 JS 保留。
+- 本地靜態驗收：128 個頁尾、15 頁雙地圖共 30 個 iframe、586 個 Google/Facebook 外連 target/rel 檢查；原圖、原 JS、既有樣式、sitemap、robots、canonical、hreflang 不變。Chromium 離線內聯樣式測試 1440/390/320px 各15頁，共45組，雙欄/單欄及卡片邊界通過（外部 iframe 以空白替代，不代表地圖載入成功）。
+- 既有網站不部署，外部 iframe 實際商家標記仍須連網驗證；若定位有誤，請提供 Google Maps 分享→嵌入地圖的 iframe 原碼。外語新增文字未經母語審校。
+- 解壓到網站根目錄直接覆蓋；差異包僅適用 V7.2.1，若本機有新改動先備份並比較，保留 GitHub 設定與驗證檔。
+
+---
+
 # XIUFEI V7.2.1｜肖像修正版
 
 兩張個人肖像換成先前提供的 AI 輔助影像優化版本，新增四語系說明，並使用新檔名避免瀏覽器舊圖快取。三張交流合照保留 V7.2 原始照片校色版（不重製證書）。原有影片、Logo、其他頁面及服務不變。差異包直接解壓覆蓋網站根目錄。未直接部署；請丁老師確認優化照片及公開授權。
