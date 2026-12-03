@@ -154,6 +154,14 @@ footer .footgrid,footer .footnote{position:relative;z-index:1}
 .xf740.is-open .xf740-head{padding:9px 12px}.xf740.is-open .xf740-form{padding:7px 9px}.xf740.is-open .xf740-log{max-height:230px}
 .xf740.is-open.xf-keyboard .xf740-note{display:none}.xf740.is-open.xf-keyboard .xf740-status:empty{display:none}
 }
+
+/* V7.4.7: preserve the entire original animation canvas; never clip moving hands. */
+.xf740,.xf740 .xf740-launch,.xf740 .xf740-stage{overflow:visible!important;clip-path:none!important;mask:none!important;-webkit-mask:none!important;contain:none!important}
+.xf740 .xf740-stage img,.xf740 .xf740-stage video{max-width:none!important;max-height:none!important;width:auto!important;object-fit:contain!important;clip-path:none!important;mask:none!important;-webkit-mask:none!important}
+/* Match the natural aspect ratio, not the narrow launcher box. Keep the existing measured scale and foot alignment. */
+.xf740 .xf740-stage .xf740-poster,.xf740 .xf740-stage .xf741-Standby{aspect-ratio:196/616}
+.xf740 .xf740-stage .xf741-Greetings{aspect-ratio:280/610}
+.xf740 .xf740-stage .xf741-Guidance{aspect-ratio:272/584}
 </style><meta name="xiufei-build" content="7.4.5-recovery"></head><body><a class="skip" href="#main">跳至主要內容</a><header><div class="topline"><div class="wrap"><span>雲林・虎尾　｜　美容美體與 SPA 洽詢</span><a class="top-contact" href="tel:+88656326536">05-6326536</a><div aria-label="Language" class="langs"><a aria-current="true" href="zh/index.html" hreflang="zh-Hant-TW" lang="zh-Hant-TW">繁中</a><a href="en/index.html" hreflang="en" lang="en">EN</a><a href="ja/index.html" hreflang="ja" lang="ja">日本語</a><a href="ko/index.html" hreflang="ko" lang="ko">한국어</a></div></div></div><div class="nav-shell"><div class="wrap nav-row"><a aria-label="秀妃美容美體｜XIUFEI BEAUTY &amp; SPA" class="brand" href="index.html"><img alt="秀妃美容美體｜XIUFEI BEAUTY &amp; SPA" class="xf-logo" decoding="async" height="226" src="assets/xiufei-logo-horizontal.png" width="942"/></a><button aria-controls="nav" aria-expanded="false" aria-label="開啟選單" class="menu"><span></span><span></span><span></span></button><nav aria-label="主要導覽" id="nav"><a aria-current="page" href="index.html">首頁</a><a href="about.html">關於秀妃</a><a href="credentials.html">專業資歷</a><a href="services.html">美容項目</a><a href="brands.html">保養品牌</a><a href="prices.html">課程價目</a><a href="journal.html">美麗筆記</a><a href="faq.html">常見問題</a><a href="contact.html">聯絡預約</a></nav><button aria-controls="site-search-panel" aria-expanded="false" aria-haspopup="dialog" aria-label="全站搜尋" class="nav-search-trigger" type="button"><span aria-hidden="true" class="nav-search-icon">⌕</span><span class="nav-search-label">搜尋</span></button><a class="nav-book" href="contact.html">預約洽詢 ↗</a></div></div></header><main id="main"><section aria-label="Hero slider" class="hero hero-slider" data-hero-slider="true">
 <div class="hero-slides">
 <article class="hero-slide is-active" data-slide="0">
@@ -276,12 +284,16 @@ window.visualViewport?.addEventListener('resize',updateViewport);window.visualVi
 // V7.4.3: Apple uses corrected alpha APNG; other devices use corrected VP9 with APNG fallback.
 const isAppleDevice=/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 let pending=null, fallbackTimer=null, fallback=null, loadTimer=null;
+const motionBlobs=new Map();const motionURLs=new WeakMap();
+function motionBlob(name){if(!motionBlobs.has(name)){const promise=fetch(new URL('assets/xf743-'+name+'.png',base),{credentials:'same-origin'}).then(r=>{if(!r.ok)throw Error('motion');return r.blob()}).catch(e=>{motionBlobs.delete(name);throw e});motionBlobs.set(name,promise);}return motionBlobs.get(name);}
+function releaseMotion(el){if(!el)return;const url=motionURLs.get(el);if(url){URL.revokeObjectURL(url);motionURLs.delete(el);}el.remove();}
+
 function animate(name){
  const id=++epoch; active=name; clearTimeout(fallbackTimer);clearTimeout(loadTimer);
- if(pending){pending.remove();pending=null;}
+ if(pending){releaseMotion(pending);pending=null;}
  const current=()=>id===epoch;
- function swap(el){if(!current()){el.remove();return;}if(playing&&playing!==el){playing.pause();playing.remove();playing=null;}if(fallback&&fallback!==el){fallback.remove();fallback=null;}poster.classList.add('xf740-hide');el.classList.add('xf740-show');pending=null;}
- function imageMode(){if(!current())return;clearTimeout(loadTimer);if(pending){pending.remove();pending=null;}const img=mk('img','xf740-video xf741-'+name);img.alt='';pending=img;stage.append(img);img.onload=()=>{if(!current()){img.remove();return;}swap(img);fallback=img;if(name!=='Standby')fallbackTimer=setTimeout(()=>{if(current())animate('Standby')},5000);};img.onerror=()=>{if(!current())return;img.remove();pending=null;if(playing){playing.pause();playing.remove();playing=null;}if(fallback){fallback.remove();fallback=null;}poster.classList.remove('xf740-hide');if(name!=='Standby')animate('Standby');};img.src=new URL('assets/xf743-'+name+'.png',base);}
+ function swap(el){if(!current()){releaseMotion(el);return;}if(playing&&playing!==el){playing.pause();playing.remove();playing=null;}if(fallback&&fallback!==el){releaseMotion(fallback);fallback=null;}poster.classList.add('xf740-hide');el.classList.add('xf740-show');pending=null;}
+ function imageMode(){if(!current())return;clearTimeout(loadTimer);if(pending){releaseMotion(pending);pending=null;}const img=mk('img','xf740-video xf741-'+name);img.alt='';pending=img;stage.append(img);img.onload=()=>{if(!current()){releaseMotion(img);return;}swap(img);fallback=img;if(name!=='Standby')fallbackTimer=setTimeout(()=>{if(current())animate('Standby')},5000);};img.onerror=()=>{if(!current())return;releaseMotion(img);pending=null;if(playing){playing.pause();playing.remove();playing=null;}if(fallback){releaseMotion(fallback);fallback=null;}poster.classList.remove('xf740-hide');if(name!=='Standby')animate('Standby');};motionBlob(name).then(blob=>{if(!current()||pending!==img)return;const url=URL.createObjectURL(blob);motionURLs.set(img,url);img.src=url;}).catch(()=>{if(current()&&pending===img)img.src=new URL('assets/xf743-'+name+'.png',base);});}
  if(isAppleDevice){imageMode();return;}
  const v=mk('video','xf740-video xf741-'+name);pending=v;v.muted=true;v.defaultMuted=true;v.autoplay=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('autoplay','');v.setAttribute('playsinline','');v.preload='auto';v.loop=name==='Standby';v.setAttribute('aria-hidden','true');stage.append(v);
  let settled=false;const fail=()=>{if(settled||!current())return;settled=true;imageMode()};loadTimer=setTimeout(fail,3500);
