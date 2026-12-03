@@ -1,0 +1,1 @@
+V7.4.5 recovery final: V7.4.3 stable baseline; inline site/assistant fixes, dialog ABOVE mascot on desktop and mobile, keyboard-aware sizing; no backend or keys changes. Actual iPhone speech and production API still require verification.
