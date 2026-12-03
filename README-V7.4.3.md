@@ -1,0 +1,1 @@
+V7.4.3: All HTML references new assistant JS/CSS. Apple uses cleaned animated PNG; other browsers cleaned VP9 WebM and animated PNG fallback. Label removed, original MOV/WebM retained. WordPress untouched. Real iPhone acceptance pending.
