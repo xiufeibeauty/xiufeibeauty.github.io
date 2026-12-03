@@ -1,0 +1,1 @@
+V7.4.4: hero shared height, 3.6-second interval, mobile assistant beside panel, no speaker button, gesture-triggered speech with tap-reply fallback. Backend V1.2.0 distributed separately. No secrets in website package. Apple hardware and production API not verified.
